@@ -1,0 +1,14 @@
+# Maven build output
+target/
+
+#creds
+src/main/java/com/amber/gkamber/creds/
+
+# IntelliJ / IDE
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
