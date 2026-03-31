@@ -1,18 +1,6 @@
 Amber
 A multi-tenant B2B e-commerce backend that connects vendors with affiliate resellers. Vendors list products, affiliates sell to their networks, and the platform handles order flow, commission splits, and analytics.
-The Business Model
-┌─────────────┐      uploads      ┌─────────────┐      browses/orders      ┌─────────────┐
-│   VENDOR    │  ──────────────►  │    ADMIN    │  ◄────────────────────   │  AFFILIATE  │
-│             │                   │  (platform) │                          │             │
-│ • Products  │                   │             │                          │ • Resells   │
-│ • Stock     │                   │ • Approves  │                          │ • To their  │
-│ • Fulfills  │                   │ • Analytics │                          │   network   │
-└─────────────┘                   │ • Margins   │                          └─────────────┘
-                                  └─────────────┘
-                                        │
-                                        ▼
-                              Commission split per order:
-                              Vendor % | Admin % | Affiliate %
+
 How it works:
 
 Vendors upload products with pricing and stock
