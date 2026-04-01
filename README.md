@@ -11,9 +11,15 @@ Vendor fulfills → ships to affiliate → affiliate delivers to end customer
 Everyone gets their cut
 
 Tech Stack
-LayerTechnologyFrameworkSpring Boot 3.3.2, Java 17SecuritySpring Security + JWT (jjwt 0.12.5)DatabaseMySQL 8.4, Spring Data JPACloudGCP Cloud SQL, GCP Cloud StorageNotificationsFirebase Cloud Messaging (FCM)API DocsOpenAPI 3 / Swagger UI. OtherSpring AOP (logging), Lombok
+
+Spring Boot 3.3.2, Java 17
+Security: Spring Security + JWT (jjwt 0.12.5)
+Database: MySQL 8.4, Spring Data JPA ,CloudGCP Cloud SQL, GCP Cloud Storage
+Notifications: Firebase Cloud Messaging (FCM)
+API Docs: OpenAPI 3 / Swagger UI.
+Other: Spring AOP (logging), Lombok
 Features
-Authentication & Authorization
+Authentication & Authorization:
 
 JWT-based stateless auth with refresh tokens
 Role-based access control (Admin, Vendor, Affiliate)
