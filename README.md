@@ -50,44 +50,16 @@ Commission margin configuration per product
 
 Platform
 
-SaaS licensing system with expiry enforcement
+licensing system with expiry enforcement
 Push notifications (FCM) for order events
 Request/response logging via AOP
 Global exception handling
 Soft deletes across all entities
 
-Project Structure
-src/main/java/com/amber/gkamber/
-├── config/           # Security, GCS, Firebase, Swagger config
-├── controllers/      # REST endpoints by role
-│   ├── AdminController
-│   ├── VendorController
-│   ├── AffiliateController
-│   └── AuthenticationController
-├── services/
-│   ├── directServices/    # Role-specific business logic
-│   └── indirectServices/  # Shared services (orders, products, notifications)
-├── models/           # JPA entities
-├── repository/       # Spring Data JPA repos with custom JPQL
-├── dto/              # Request/response objects
-├── filters/          # JWT auth filter, license check filter
-├── aspect/           # AOP logging
-└── utils/            # JWT utils, image handling, null checks
-API Endpoints
-Auth (/auth)
-MethodEndpointDescriptionPOST/loginReturns JWT + refresh tokenPOST/registerCreate user accountPOST/refreshRefresh access tokenPOST/logoutAllInvalidate all sessions
-Vendor (/rest/vendor)
-MethodEndpointDescriptionPOST/uploadProductUpload product with imagesPOST/addStockAdd to inventoryPOST/subtractCountReduce inventoryPOST/categoryCreate product categoryGET/fetchVendorProductsList vendor's productsGET/ordersView incoming ordersPOST/orders/ship/{id}Mark order shipped
-Affiliate (/rest/affiliates)
-MethodEndpointDescriptionGET/productsBrowse catalogGET/products/details/{id}Product detailsPOST/orderPlace orderGET/ordersView my ordersPOST/orders/{id}/completeMark delivered
-Admin (/rest/admin)
-MethodEndpointDescriptionGET/vendorsList all vendorsGET/affiliatesList all affiliatesGET/productsAll productsGET/orders/marginOrders with margin detailsGET/analyticsDashboard metrics
-Configuration
-Environment variables required:
-bash# Database
+#DB
 DB_PATH=jdbc:mysql://localhost:3306/amber
-DB_USER=root
-DB_PASS=password
+DB_USER=<db_username>
+DB_PASS=<password>
 
 # JWT
 JWT_SECRET=your-256-bit-secret
@@ -123,10 +95,13 @@ open http://localhost:8080/swagger-ui.html
 Architecture Decisions
 Why product-vendor mapping?
 Same product can be listed by multiple vendors at different prices. The ProductVendorMapModel allows vendors to set their own pricing, descriptions, and stock while referencing a shared product catalog.
+
 Why idempotency keys on orders?
 Prevents duplicate orders from network retries or double-clicks. The affiliate app generates a UUID per order attempt.
+
 Why license checking as a filter?
 The platform was built as a white-label SaaS. License validation happens on every authenticated request (except license endpoints) to enforce subscription status.
+
 Why separate directServices and indirectServices?
 
 directServices: Role-specific orchestration (VendorService, AffiliateService, AdminService)
