@@ -23,7 +23,7 @@ public class AffiliateController extends AbstractController{
     private final AffiliateService affiliateService;
     private final ImagePathUtil imagePathUtil;
 
-    @GetMapping(value = "/products")
+    @GetMapping(value = "/product")
     @Operation(
             summary = "get the products available ",
             description = "this API allows an affiliate to see the available products",
@@ -33,7 +33,7 @@ public class AffiliateController extends AbstractController{
 
     }
 
-    @GetMapping(value = "/products/details/{productVendorMapId}")
+    @GetMapping(value = "/product/details/{productVendorMapId}")
     @Operation(
             summary = "get a product's details ",
             description = "this API allows an affiliate to get the info of a product",
@@ -43,7 +43,7 @@ public class AffiliateController extends AbstractController{
 
     }
 
-    @GetMapping("/load/{productVendorMapId}/{imageName}")
+    @GetMapping("product/{productVendorMapId}/image/{imageName}")
     @Operation(
             summary = "loads the image ",
             description = "this API is to load the image",
@@ -60,13 +60,13 @@ public class AffiliateController extends AbstractController{
 
     }
 
-    @PostMapping(value = "/order")
+    @PostMapping(value = "product/{productVendorMapId}/order")
     @Operation(
             summary = "order a product ",
             description = "this API allows an affiliate to order a product",
             security = @SecurityRequirement(name = "bearerAuth"))
-    public ResponseEntity<?> orderProduct(@RequestBody OrderRequest orderRequest) throws DataException{
-        return ResponseEntity.ok(affiliateService.placeOrder(orderRequest, getLoggedInUser()));
+    public ResponseEntity<?> orderProduct(@PathVariable Long productVendorMapId, @RequestBody OrderRequest orderRequest) throws DataException{
+        return ResponseEntity.ok(affiliateService.placeOrder(productVendorMapId, orderRequest, getLoggedInUser()));
 
     }
 

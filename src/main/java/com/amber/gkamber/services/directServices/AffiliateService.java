@@ -14,7 +14,7 @@ public interface AffiliateService {
 
     ProductDetails getProductDetailsById(Long productVendorMapId, UserModel loggedInUser) throws DataException;
 
-    ProductDetails placeOrder(OrderRequest orderRequest, UserModel loggedInUser) throws DataException;
+    ProductDetails placeOrder(Long productVendorMapId, OrderRequest orderRequest, UserModel loggedInUser) throws DataException;
 
     Resource serveProductImage(Long productVendorMapId, String imageName) throws DataException;
 

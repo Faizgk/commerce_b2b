@@ -108,11 +108,20 @@ public class VendorServiceImpl implements VendorService{
     }
 
     @Override
-    @Transactional
-    public String addVendorStock(Long productVendorMapId, UserModel loggedInUser, Long addCount) throws DataException {
+    public String adjustVendorStock(StockAdjustmentRequest stockAdjustmentRequest, UserModel loggedInUser) throws DataException {
         validateUserAccess(loggedInUser, "stock count update has been attempted by a non-vendor user");
 
-        NullEmptyUtils.throwExceptionIfNullOrNegative(addCount, "Cannot add negative value to stock");
+        NullEmptyUtils.throwExceptionIfAnyNullOrEmptyOrZeroOrNegative(GeneralConstants.INVALID_INPUT, stockAdjustmentRequest.productVendorMapId(), stockAdjustmentRequest.quantity(), stockAdjustmentRequest.operation());
+
+        return stockAdjustmentRequest.operation().equals(StockOperation.ADD)
+                ?
+                addVendorStock(stockAdjustmentRequest.productVendorMapId(), loggedInUser, stockAdjustmentRequest.quantity())
+                :
+                subtractVendorStock(stockAdjustmentRequest.productVendorMapId(), loggedInUser, stockAdjustmentRequest.quantity());
+    }
+
+    @Transactional
+    private String addVendorStock(Long productVendorMapId, UserModel loggedInUser, Long addCount) throws DataException {
 
         ProductVendorMapModel productVendorMapModel = productVendorMapService.getProductVendorMapModelIfOwnerOrAdminElseThrowException(productVendorMapId, loggedInUser, GeneralConstants.PRODUCT_NOT_FOUND);
 
@@ -123,12 +132,8 @@ public class VendorServiceImpl implements VendorService{
         return "Stock updated successfully.";
     }
 
-    @Override
     @Transactional
-    public String subtractVendorStock(Long productVendorMapId, UserModel loggedInUser, Long subtractCount) throws DataException {
-        validateUserAccess(loggedInUser, "stock count update has been attempted by a non-vendor user");
-
-        NullEmptyUtils.throwExceptionIfNullOrNegative(subtractCount, "Cannot add negative value to stock");
+    private String subtractVendorStock(Long productVendorMapId, UserModel loggedInUser, Long subtractCount) throws DataException {
 
         ProductVendorMapModel productVendorMapModel = productVendorMapService.getProductVendorMapModelIfOwnerOrAdminElseThrowException(productVendorMapId, loggedInUser, GeneralConstants.PRODUCT_NOT_FOUND);
 

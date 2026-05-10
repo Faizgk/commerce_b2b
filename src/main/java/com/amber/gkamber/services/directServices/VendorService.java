@@ -19,10 +19,7 @@ public interface VendorService {
     String deleteProductVendorMapping(Long productVendorMapId, UserModel loggedInUser) throws DataException;
 
     @Transactional
-    String addVendorStock(Long productVendorMapId, UserModel loggedInUser, Long addCount) throws DataException;
-
-    @Transactional
-    String subtractVendorStock(Long productVendorMapId, UserModel loggedInUser, Long addCount) throws DataException;
+    String adjustVendorStock(StockAdjustmentRequest stockAdjustmentRequest, UserModel loggedInUser) throws DataException;
 
     @Transactional
     ProductCategoryDetails createCategory(String category, UserModel loggedInUser) throws DataException;

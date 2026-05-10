@@ -17,7 +17,7 @@ public interface UserAuthService {
 
     Map<String, String> authenticateUser(String deviceInfo, String email, String rawPassword) throws DataException;
 
-    String revokeToken(String token) throws DataException;
+    String revokeToken(String authHeader) throws DataException;
 
     String revokeAllTokens(String email, String password) throws DataException;
 

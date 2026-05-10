@@ -1,5 +1,6 @@
 package com.amber.gkamber.controllers;
 
+import com.amber.gkamber.dto.StockAdjustmentRequest;
 import com.amber.gkamber.dto.UploadProductRequest;
 import com.amber.gkamber.enums.OrderEnum;
 import com.amber.gkamber.exceptions.DataException;
@@ -25,7 +26,7 @@ public class VendorController extends AbstractController{
 
     private final VendorService vendorService;
 
-    @PostMapping(value = "/uploadProduct", consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
+    @PostMapping(value = "/product", consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
     @Operation(
             summary = "Upload a product to the app ",
             description = "this API lets a vendor upload his product into the app along with images",
@@ -40,39 +41,30 @@ public class VendorController extends AbstractController{
             return ResponseEntity.ok(vendorService.uploadProduct(uploadProductRequest, getLoggedInUser()));
     }
 
-    @PostMapping(value = "/addStock")
+    @PatchMapping(value = "/product/stock")
     @Operation(
-            summary = "add to the vendor stock count ",
-            description = "this API lets vendor to add to his current stock count of a product",
+            summary = "modify vendor stock count ",
+            description = "this API lets vendor to adjust his current stock count of a product",
             security = @SecurityRequirement(name = "bearerAuth"))
-    public ResponseEntity<?> addStock(@RequestParam Long productVendorMapId, @RequestParam Long addCount ) throws DataException{
-            return ResponseEntity.ok(vendorService.addVendorStock(productVendorMapId, getLoggedInUser(), addCount));
+    public ResponseEntity<?> adjustStockCount(@RequestBody StockAdjustmentRequest stockAdjustmentRequest) throws DataException{
+            return ResponseEntity.ok(vendorService.adjustVendorStock(stockAdjustmentRequest, getLoggedInUser()));
     }
 
-    @PostMapping(value = "/subtractCount")
-    @Operation(
-            summary = "subtract the vendor stock count ",
-            description = "this API lets vendor subtract a count from his current stock count of a product",
-            security = @SecurityRequirement(name = "bearerAuth"))
-    public ResponseEntity<?> subtractStock(@RequestParam Long productVendorMapId, @RequestParam Long subtractCount ) throws DataException{
-        return ResponseEntity.ok(vendorService.subtractVendorStock(productVendorMapId, getLoggedInUser(), subtractCount));
-    }
-
-    @PostMapping(value = "/editProductDesc")
+    @PostMapping(value = "/product/{productVendorMapId}/description")
     @Operation(
             summary = "edit the vendor's product description",
             description = "this API lets vendor edit his product's description",
             security = @SecurityRequirement(name = "bearerAuth"))
-    public ResponseEntity<?> editProductDesc(@RequestParam Long productVendorMapId, @RequestBody String description ) throws DataException{
+    public ResponseEntity<?> editProductDesc(@PathVariable Long productVendorMapId, @RequestBody String description ) throws DataException{
         return ResponseEntity.ok(vendorService.editVendorSpecificProductDesc(productVendorMapId, description, getLoggedInUser()));
     }
 
-    @PostMapping(value = "/deleteProduct")
+    @DeleteMapping(value = "/product/{productVendorMapId}")
     @Operation(
             summary = "delete the vendor's product",
             description = "this API lets vendor delete his product",
             security = @SecurityRequirement(name = "bearerAuth"))
-    public ResponseEntity<?> deleteVendorProduct(@RequestParam Long productVendorMapId ) throws DataException{
+    public ResponseEntity<?> deleteVendorProduct(@PathVariable Long productVendorMapId ) throws DataException{
         return ResponseEntity.ok(vendorService.deleteProductVendorMapping(productVendorMapId, getLoggedInUser()));
     }
 
@@ -95,7 +87,7 @@ public class VendorController extends AbstractController{
         return ResponseEntity.ok(vendorService.getCategories(getLoggedInUser()));
     }
 
-    @GetMapping(value = "/fetchVendorProducts")
+    @GetMapping(value = "/product")
     @Operation(
             summary = "fetch the vendor's products",
             description = "this API lets vendor or admin fetch the info of his products",
@@ -104,12 +96,12 @@ public class VendorController extends AbstractController{
             return ResponseEntity.ok(vendorService.getVendorProducts(pageNumber, pageSize, getLoggedInUser()));
     }
 
-    @GetMapping(value = "/fetchProductDetails")
+    @GetMapping(value = "/product/{productVendorMapId}")
     @Operation(
             summary = "fetch product details by id",
             description = "this API lets vendor or admin fetch the details of his product by id",
             security = @SecurityRequirement(name = "bearerAuth"))
-    public ResponseEntity<?> fetchProductDetails(@RequestParam Long productVendorMapId) throws DataException{
+    public ResponseEntity<?> fetchProductDetails(@PathVariable Long productVendorMapId) throws DataException{
             return ResponseEntity.ok(vendorService.getProductDetails(getLoggedInUser(), productVendorMapId));
     }
 
@@ -122,7 +114,7 @@ public class VendorController extends AbstractController{
         return ResponseEntity.ok(vendorService.getOrders(getLoggedInUser(), pageNumber, pageSize, orderStatus));
     }
 
-    @PostMapping(value = "/orders/ship/{orderId}")
+    @PostMapping(value = "/orders/{orderId}/ship")
     @Operation(
             summary = "mark the product as shipped",
             description = "this API lets vendor mark his product as shipped to affiliate",

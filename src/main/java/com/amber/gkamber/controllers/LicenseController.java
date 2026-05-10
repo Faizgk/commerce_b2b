@@ -1,5 +1,6 @@
 package com.amber.gkamber.controllers;
 
+import com.amber.gkamber.dto.LicenseDataDto;
 import com.amber.gkamber.dto.LicenseRenewRequest;
 import com.amber.gkamber.exceptions.DataException;
 import com.amber.gkamber.services.indirectServices.LicenseService;
@@ -23,12 +24,12 @@ public class LicenseController {
     }
 
     @PostMapping("/disable")
-    public ResponseEntity<String> disable(@RequestParam String secret) throws DataException {
+    public ResponseEntity<String> disable(@RequestHeader("X-Disable-Secret") String secret) throws DataException {
         return  ResponseEntity.ok(licenseService.disableLicense(secret));
     }
 
     @GetMapping("/status")
-    public ResponseEntity<Object> status() {
+    public ResponseEntity<LicenseDataDto> status() {
         return ResponseEntity.ok(licenseService.getLicenseInfo());
     }
 }

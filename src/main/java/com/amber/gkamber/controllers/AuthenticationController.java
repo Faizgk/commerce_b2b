@@ -11,7 +11,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import org.apache.http.HttpStatus;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,7 +26,7 @@ public class AuthenticationController extends AbstractController{
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody RegisterUserRequest registerUserRequest) throws DataException{
         return ResponseEntity
-                .status(HttpStatus.SC_CREATED)
+                .status(HttpStatus.CREATED)
                 .body(userAuthService.registerUser(registerUserRequest));
     }
 
@@ -41,16 +41,10 @@ public class AuthenticationController extends AbstractController{
             description = "log out of the device",
             security = @SecurityRequirement(name = "bearerAuth"))
     public ResponseEntity<?> logout(@RequestHeader("Authorization") String authHeader) throws DataException{
-
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            String token = authHeader.substring(7);
-            return ResponseEntity.ok(userAuthService.revokeToken(token));
-        }else{
-            return ResponseEntity.status(400).body("Invalid Token");
-        }
+        return ResponseEntity.ok(userAuthService.revokeToken(authHeader));
     }
 
-    @PostMapping("/logoutAll")
+    @PostMapping("/logout/all")
     public ResponseEntity<?> logoutAllSessions(@RequestBody LoginRequest loginRequest) throws DataException{
         return ResponseEntity.ok(userAuthService.revokeAllTokens(loginRequest.getEmail(), loginRequest.getPassword()));
     }
@@ -61,7 +55,7 @@ public class AuthenticationController extends AbstractController{
 
     }
 
-    @PostMapping("/update-fcm-token")
+    @PostMapping("/fcm-token")
     @Operation(
             summary = "update the fcm token",
             description = "this API is to update the fcm-token if fcm-token is refreshed",

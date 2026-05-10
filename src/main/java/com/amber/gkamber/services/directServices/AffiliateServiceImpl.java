@@ -69,9 +69,11 @@ public class AffiliateServiceImpl implements AffiliateService{
 
     @Override
     @Transactional
-    public ProductDetails placeOrder(OrderRequest orderRequest, UserModel loggedInUser) throws DataException {
+    public ProductDetails placeOrder(Long productVendorMapId, OrderRequest orderRequest, UserModel loggedInUser) throws DataException {
 
         validateUserAccess(loggedInUser, "order placement has been attempted by a non-affiliate user");
+
+        NullEmptyUtils.throwExceptionIfNullOrZeroOrNegative(productVendorMapId, "valid productVendorMapId must be provided");
 
         orderRequest.validateInputs();
 
@@ -79,7 +81,7 @@ public class AffiliateServiceImpl implements AffiliateService{
 
         orderService.throwExceptionIfIdempotencyKeyExists(idempotencyKey, "This order has already been placed");
 
-        ProductVendorMapModel productVendorMapModel = productVendorMapService.getWithLockByProductVendorMapModelIdOrThrowException(orderRequest.getProductVendorMapId(), GeneralConstants.PRODUCT_NOT_FOUND);
+        ProductVendorMapModel productVendorMapModel = productVendorMapService.getWithLockByProductVendorMapModelIdOrThrowException(productVendorMapId, GeneralConstants.PRODUCT_NOT_FOUND);
 
         Integer quantity = orderRequest.getQuantity();
 

@@ -18,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -146,14 +147,19 @@ public class UserAuthServiceImpl implements UserAuthService{
     }
 
     @Override
-    public String revokeToken(String token) throws DataException {
-            Optional<AuthTokenModel> tokenOpt = tokenRepository.findByToken(token);
+    public String revokeToken(String authHeader) throws DataException {
 
-            if (tokenOpt.isPresent()) {
-                tokenOpt.get().setRevoked(true);
-                tokenRepository.save(tokenOpt.get());
-            }
-            return "Logout Successful";
+        if(authHeader == null || !authHeader.startsWith("Bearer "))
+            throw new DataException(GeneralConstants.EXCEPTION, "Authorization header must be provided and valid", HttpStatus.BAD_REQUEST);
+
+        String token = authHeader.substring(7);
+        Optional<AuthTokenModel> tokenOpt = tokenRepository.findByToken(token);
+        if (tokenOpt.isPresent()) {
+            tokenOpt.get().setRevoked(true);
+            tokenRepository.save(tokenOpt.get());
+        }
+        return "Logout Successful";
+
     }
 
     @Override
